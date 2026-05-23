@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@plugin "daisyui"{
+    themes:all
+}
+
+@layer stream, stream-overrides;
+
+@import "stream-chat-react/dist/css/index.css" layer(stream);
+@import "@stream-io/video-react-sdk/dist/css/styles.css";
+
+/* through tailwind docs */
+@layer base {
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+      cursor: pointer;
+    }
+  }
+
+@layer stream-overrides {
+  /* Stream Video – fill the session panel */
+  .video-call-layout.str-video {
+    --str-video__primary-color: oklch(var(--p));
+    --str-video__secondary-color: oklch(var(--s));
+    height: 100%;
+    min-height: 0;
+  }
+
+  .video-call-layout .video-call-stage {
+    min-height: 12rem;
+  }
+
+  .video-call-layout .str-video__speaker-layout {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .video-call-layout .str-video__speaker-layout__wrapper {
+    height: 100%;
+  }
+
+  .video-call-layout .str-video__participant-view {
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  /* Stream Chat – sidebar panel */
+  .session-chat-panel {
+    background: var(--str-chat__secondary-background-color, #272a30);
+    min-height: 0;
+    height: 100%;
+  }
+
+  .session-chat-header {
+    background: var(--str-chat__primary-surface-color, #1c1e22);
+    border-bottom: 1px solid var(--str-chat__border-color, #3a3d44);
+    color: var(--str-chat__text-color, #fff);
+    padding: 0.75rem;
+  }
+
+  .session-chat-body .str-chat {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .session-chat-body .str-chat__container,
+  .session-chat-body .str-chat__main-panel,
+  .session-chat-body .str-chat__channel,
+  .session-chat-body .str-chat__window {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .session-chat-body .str-chat__list {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .session-chat-body .str-chat__message-composer {
+    flex-shrink: 0;
+  }
+}

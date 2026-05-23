@@ -1,0 +1,29 @@
+import { StreamVideoClient } from '@stream-io/video-react-sdk'
+
+const apiKey = import.meta.env.VITE_STREAM_API_KEY;
+let client = null;
+export const initializeClient = async (user, token) => {
+    // if client exists with same user id, then just rejoin them
+    if (client && client?.user?.id === user?.id) {
+        return client;
+    }
+    if (!apiKey) {
+        throw new Error("Stream api key is not provided")
+    }
+    client = new StreamVideoClient({
+        apiKey,
+        user,
+        token
+    })
+    return client;
+}
+export const disconnectClient = async () => {
+    if (client) {
+        try {
+            await client.disconnectUser();
+            client = null;
+        } catch (error) {
+            console.log("Error disconnecting the user", error)
+        }
+    }
+}
