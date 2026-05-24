@@ -34,7 +34,7 @@ const startServer = async () => {
 
         // Start HTTP server even if DB is temporarily down.
         app.listen(port, () => {
-            console.log(`Server runing on port ${port}`)
+            console.log(`Server runing on port : ${port}`)
         })
 
         // Connect DB in background; if it fails, keep API up.
