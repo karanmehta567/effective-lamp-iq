@@ -4,7 +4,7 @@ import User from '../model/User.js'
 import { deleteUserStream, upsertUserStream } from './stream.js'
 
 // Create a client to send and receive events
-export const inngest = new Inngest({ id: "talent-iq", isDev: true })
+export const inngest = new Inngest({ id: "talent-iq" })
 
 const syncUser = inngest.createFunction(
     { id: 'sync-user-from-clerk', triggers: { event: 'clerk/user.created' } },
