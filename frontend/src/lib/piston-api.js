@@ -1,5 +1,5 @@
 const JUDGE0_API =
-    "http://34.227.76.32:2358/submissions?base64_encoded=false&wait=true"
+    "http://13.201.26.250:2358/submissions?base64_encoded=false&wait=true"
 
 const Language_Map = {
     javascript: 63,
