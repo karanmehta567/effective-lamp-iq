@@ -20,7 +20,7 @@ const Navbar = () => {
           </div>
           <div className="flex flex-col">
             <span className="font-black text-xl bg-linear-to-t from-primary via-secondary to-accent bg-clip-text text-transparent font-mono tracking-wider">
-              LeetArena
+              CodeMash
             </span>
             <span className="text-xs text-base-content/50 font-semibold -mt-1">
               Code Together
